@@ -1,4 +1,3 @@
-
 name: Build Subway Rush 3D APK
 
 on:
@@ -26,14 +25,20 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Accept Android SDK Licenses
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
 
       - name: Extract Project ZIP
         run: |
           unzip -q project.zip -d project
+
+      - name: Install Dependencies
+        run: |
+          cd project
+          npm install
 
       - name: Build APK
         run: |
