@@ -33,7 +33,7 @@ jobs:
 
       - name: Extract Project ZIP
         run: |
-          unzip -q project.zip -d project
+        unzip -q "subway-rush-3d (3).zip" -d project
 
       - name: Install Dependencies
         run: |
