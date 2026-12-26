@@ -1,0 +1,47 @@
+
+name: Build Subway Rush 3D APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extract Project ZIP
+        run: |
+          unzip -q project.zip -d project
+
+      - name: Build APK
+        run: |
+          cd project
+          chmod +x apk/build-debug-apk.sh
+          bash apk/build-debug-apk.sh
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SUBWAY-RUSH-3D-APK
+          path: project/apk/subway-rush-3d-debug-apk.zip
+          if-no-files-found: error
